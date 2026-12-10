@@ -20,9 +20,6 @@ ENV CXX=/usr/bin/g++
 ENV FC=/usr/bin/gfortran
 ENV F77=/usr/bin/gfortran
 
-ENV GSFONT_URL=https://dtcenter.ucar.edu/dfiles/code/METplus/MET/docker_data/ghostscript-fonts-std-8.11.tar.gz
-ENV MET_FONT_DIR=/usr/local/share/met/fonts
-
 WORKDIR /met
 
 #
@@ -42,7 +39,6 @@ WORKDIR /met
 RUN \
     echo "Set up the environment for interactive bash shell" &&\
     echo export MET_BASE=/usr/local/share/met >> /root/.bashrc &&\
-    echo export MET_FONT_DIR=/usr/local/share/met/fonts >> /root/.bashrc &&\
     echo export RSCRIPTS_BASE=/usr/local/share/met/Rscripts >> /root/.bashrc \
  && echo "Set soft limit to unlimited to prevent GRIB2 seg faults" &&\
     echo ulimit -S -s unlimited >> /root/.bashrc \
@@ -55,9 +51,6 @@ RUN \
      tk-dev unzip vim wget \
  && echo "Clean cache after installing system packages" &&\
     apt clean \
- && echo "Downloading GhostScript fonts from ${GSFONT_URL} into /usr/local/share/met" &&\
-    mkdir -p /usr/local/share/met &&\
-    curl -SL ${GSFONT_URL} | tar zxC /usr/local/share/met \
  && echo "Install Python from source" &&\
     wget https://www.python.org/ftp/python/${PYTHON_VER}/Python-${PYTHON_VER}.tgz &&\
     tar xzf Python-${PYTHON_VER}.tgz &&\
