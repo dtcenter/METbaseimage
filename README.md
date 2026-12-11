@@ -13,6 +13,7 @@ v13.0
 
 * Update versioning to be consistent with other METplus components
 * Remove R from unit test image
+* Remove Ghostscript fonts and MET_FONT_DIR, which are no longer needed after mode_graphics was removed from MET
 
 v3.5.5
 ------
